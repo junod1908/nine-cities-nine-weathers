@@ -1,4 +1,5 @@
-// NINE CITIES, NINE WEATHERS — a complete original kart racer (Node 22, standard library only).
+// NINE CITIES, NINE WEATHERS — nine fictional street circuits, each with weather that
+// changes grip, top speed and side wind while you race (Node 22, standard library only).
 // The game is this directory's game/ folder: plain static files a desktop browser loads offline
 // (game/index.html and its ES modules, no library and no network request). Eight racers, nine
 // street circuits, six comeback items, three laps: GROW huge to crush rivals (spin exactly once), SHRINK
