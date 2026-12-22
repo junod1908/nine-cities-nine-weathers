@@ -1,6 +1,6 @@
 [
-  { "name": "1-cover-big-kart.jpg", "query": "?shot=cover" },
-  { "name": "2-grid-start.jpg", "query": "?shot=grid" },
-  { "name": "3-tiny-shortcut.jpg", "query": "?shot=tiny" },
-  { "name": "4-finish-standings.jpg", "query": "?shot=finish" }
+  { "name": "1-cover-neon-city.jpg", "query": "?shot=cover" },
+  { "name": "2-grid-rain-city.jpg", "query": "?shot=grid" },
+  { "name": "3-tiny-snow-shortcut.jpg", "query": "?shot=tiny" },
+  { "name": "4-finish-sunset-city.jpg", "query": "?shot=finish" }
 ]

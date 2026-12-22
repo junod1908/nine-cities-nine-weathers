@@ -11,6 +11,7 @@ import { prerenderTrack, drawWorld } from './render-track.js';
 import { drawKarts } from './render-karts.js';
 import { drawHud, drawMenu, drawFinish, MENU_LAYOUT, FINISH_LAYOUT } from './hud.js';
 import { createAudio, ensureAudio, toggleMute, playSfx, setEngine } from './audio.js';
+import { drawCityWeather } from './city-weather.js';
 
 const VIEW_W = 1280;
 const VIEW_H = 720;
@@ -107,7 +108,7 @@ function onKeyDown(event) {
   }
 
   if (state.screen === 'menu') {
-    if (key === '1' || key === '2' || key === '3') {
+    if (/^[1-9]$/.test(key)) {
       state.trackIndex = Number(key) - 1;
     } else if (key === 'enter') {
       state.demo = false;
@@ -231,10 +232,10 @@ function driveAt(kart, speed) {
 }
 
 function poseCover() {
-  setupRace(state, 0);
+  setupRace(state, 5);
   const L = state.track.length;
   state.screen = 'race';
-  state.raceTime = 74.2;
+  state.raceTime = 48.2;
   const player = placeKart(state.player, 170, -20, L + 170, 2);
   player.sizeKind = 'big';
   player.scale = 2.4;
@@ -263,7 +264,7 @@ function poseCover() {
   computePositions(state);
   state.camera.x = player.x + Math.cos(player.angle) * 70;
   state.camera.y = player.y + Math.sin(player.angle) * 70;
-  state.camera.zoom = 1.42;
+  state.camera.zoom = 1.02;
 }
 
 function poseGrid() {
@@ -277,7 +278,7 @@ function poseGrid() {
 }
 
 function poseTiny() {
-  setupRace(state, 0);
+  setupRace(state, 2);
   const L = state.track.length;
   const sc = state.track.shortcut;
   state.screen = 'race';
@@ -312,13 +313,13 @@ function poseTiny() {
 }
 
 function poseFinish() {
-  setupRace(state, 0);
+  setupRace(state, 8);
   const L = state.track.length;
   state.screen = 'finish';
-  state.raceTime = 112.8;
+  state.raceTime = 86.8;
   const player = placeKart(state.player, 140, 0, 3 * L + 140, 3);
   player.finished = true;
-  player.finishTime = 112.8;
+  player.finishTime = 86.8;
   driveAt(player, 300);
 
   const lats = [-40, 30, -20, 50, -60, 10, 0];
@@ -326,7 +327,7 @@ function poseFinish() {
     const progress = 3 * L + 80 - i * 70;
     placeKart(kart, progress - 2 * L, lats[i], progress, 3);
     kart.finished = progress >= 3 * L;
-    kart.finishTime = kart.finished ? 112.8 + (i + 1) * 1.7 : 0;
+    kart.finishTime = kart.finished ? 86.8 + (i + 1) * 1.7 : 0;
     driveAt(kart, 300);
   });
   computePositions(state);
@@ -401,6 +402,7 @@ function render() {
   drawKarts(ctx, state);
   ctx.restore();
 
+  drawCityWeather(ctx, state, VIEW_W, VIEW_H);
   drawHud(ctx, state);
   if (state.screen === 'finish') drawFinish(ctx, state);
 

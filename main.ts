@@ -1,7 +1,7 @@
-// BIG KART, TINY SHORTCUT — a complete original kart racer (Node 22, standard library only).
+// NINE CITIES, NINE WEATHERS — a complete original kart racer (Node 22, standard library only).
 // The game is this directory's game/ folder: plain static files a desktop browser loads offline
-// (game/index.html and its ES modules, no library and no network request). Eight racers, three
-// tracks, six comeback items, three laps: GROW huge to crush rivals (spin exactly once), SHRINK
+// (game/index.html and its ES modules, no library and no network request). Eight racers, nine
+// street circuits, six comeback items, three laps: GROW huge to crush rivals (spin exactly once), SHRINK
 // tiny to slip the TINY ONLY shortcut, drift for two-tier boost. This program copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary
 // the judge reads, with the vendored make.fun library.

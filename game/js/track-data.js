@@ -1,79 +1,71 @@
+// Nine fictional street circuits. Three street-plan shapes are rotated,
+// mirrored and stretched into nine city layouts; every city carries its
+// own weather, palette and driving note. All names are original.
+
+const SHAPE_A = [
+  [850, 450], [1300, 430], [1750, 480], [2100, 800],
+  [2000, 1250], [1550, 1400], [1100, 1350], [700, 1400],
+  [700, 1750], [1000, 1950], [1300, 1750], [1300, 1100]
+];
+const SHAPE_B = [
+  [750, 700], [730, 1050], [730, 1400], [850, 1750],
+  [1200, 1850], [1550, 1800], [1600, 1450], [1600, 1050],
+  [1600, 700], [1550, 350], [1100, 200], [750, 350]
+];
+const SHAPE_C = [
+  [900, 700], [850, 300], [1200, 150], [1550, 300],
+  [1600, 700], [2100, 950], [1550, 1200], [1200, 1750],
+  [850, 1200], [300, 950]
+];
+const SHORTCUTS = [
+  { ax: 700, ay: 1600, bx: 1300, by: 1600 },
+  { ax: 730, ay: 1050, bx: 1600, by: 1050 },
+  { ax: 875, ay: 500, bx: 1575, by: 500 }
+];
+
+// Stretch a street plan so no two cities share the same lap rhythm.
+function stretch(shape, sx, sy, flip) {
+  return shape.map(([x, y]) => [
+    Math.round((flip ? 2400 - x : x) * sx),
+    Math.round(y * sy)
+  ]);
+}
+function stretchGate(gate, sx, sy, flip) {
+  const px = v => Math.round((flip ? 2400 - v : v) * sx);
+  return { ax: px(gate.ax), ay: Math.round(gate.ay * sy), bx: px(gate.bx), by: Math.round(gate.by * sy) };
+}
+
+function city(name, subtitle, weather, shape, gate, sx, sy, flip, palette) {
+  return {
+    name, subtitle, weather, kind: 'city',
+    palette,
+    control: stretch(shape, sx, sy, flip),
+    roadWidth: 260,
+    shortcut: stretchGate(gate, sx, sy, flip),
+    boostFractions: [0.16, 0.48, 0.76],
+    itemFractions: [0.10, 0.38, 0.66, 0.965]
+  };
+}
+
 const TRACKS = [
-  {
-    name: 'MELON HARBOR',
-    subtitle: 'Sunny docks and a tight hairpin',
-    kind: 'harbor',
-    palette: {
-      bg: '#1b6f7a',
-      bgAlt: '#14555e',
-      road: '#3d4451',
-      edge: '#e8e2d0',
-      kerbA: '#d94b3d',
-      kerbB: '#f5f1e6',
-      decor: '#e6c98a',
-      decor2: '#c9a86a',
-      shortcut: '#b08a5a'
-    },
-    control: [
-      [850, 450], [1300, 430], [1750, 480], [2100, 800],
-      [2000, 1250], [1550, 1400], [1100, 1350], [700, 1400],
-      [700, 1750], [1000, 1950], [1300, 1750], [1300, 1100]
-    ],
-    roadWidth: 250,
-    shortcut: { ax: 700, ay: 1600, bx: 1300, by: 1600 },
-    boostFractions: [0.18, 0.52, 0.78],
-    itemFractions: [0.10, 0.38, 0.66, 0.965]
-  },
-  {
-    name: 'PAPERCLIP PEAKS',
-    subtitle: 'Switchbacks in the pines',
-    kind: 'peaks',
-    palette: {
-      bg: '#2e3148',
-      bgAlt: '#3b3f5c',
-      road: '#4a4e69',
-      edge: '#c9c3e6',
-      kerbA: '#8e7cc3',
-      kerbB: '#e8e4f5',
-      decor: '#2f5d50',
-      decor2: '#1f4037',
-      shortcut: '#6b5b8a'
-    },
-    control: [
-      [750, 700], [730, 1050], [730, 1400], [850, 1750],
-      [1200, 1850], [1550, 1800], [1600, 1450], [1600, 1050],
-      [1600, 700], [1550, 350], [1100, 200], [750, 350]
-    ],
-    roadWidth: 250,
-    shortcut: { ax: 730, ay: 1050, bx: 1600, by: 1050 },
-    boostFractions: [0.15, 0.45, 0.72, 0.90],
-    itemFractions: [0.10, 0.38, 0.66, 0.965]
-  },
-  {
-    name: 'CLOCKWORK CLOVER',
-    subtitle: 'Four lobes of brass and green',
-    kind: 'clover',
-    palette: {
-      bg: '#1e3b2a',
-      bgAlt: '#2a4d38',
-      road: '#3d4451',
-      edge: '#c9a86a',
-      kerbA: '#b08d3c',
-      kerbB: '#f0e6c8',
-      decor: '#b08d3c',
-      decor2: '#8a6d2b',
-      shortcut: '#6b5a3a'
-    },
-    control: [
-      [900, 700], [850, 300], [1200, 150], [1550, 300],
-      [1600, 700], [2100, 950], [1550, 1200], [1200, 1750],
-      [850, 1200], [300, 950]
-    ],
-    roadWidth: 250,
-    shortcut: { ax: 875, ay: 500, bx: 1575, by: 500 },
-    boostFractions: [0.20, 0.50, 0.80],
-    itemFractions: [0.10, 0.38, 0.66, 0.965]
-  }
+  city('VEYRA QUAY', 'Rain-slick harbor streets', 'rain', SHAPE_A, SHORTCUTS[0], 1.25, 1.18, false,
+    { bg: '#274b5c', bgAlt: '#1d3a47', road: '#333c47', edge: '#dfe9ee', kerbA: '#e0a32e', kerbB: '#f5f1e6', decor: '#3d6b7d', decor2: '#2c5263', shortcut: '#7d8b96' }),
+  city('MIRELUNE', 'Fog over the old town grid', 'fog', SHAPE_B, SHORTCUTS[1], 1.28, 1.15, true,
+    { bg: '#5d6b62', bgAlt: '#4c594f', road: '#454a4d', edge: '#eef3ee', kerbA: '#7fae8e', kerbB: '#f2f2ea', decor: '#718276', decor2: '#57665b', shortcut: '#98a39a' }),
+  city('FROSTHOLLOW', 'Snow banks and icy avenues', 'snow', SHAPE_C, SHORTCUTS[2], 1.22, 1.2, false,
+    { bg: '#cfe0ea', bgAlt: '#b9d0df', road: '#5a6672', edge: '#ffffff', kerbA: '#d94b3d', kerbB: '#ffffff', decor: '#9fc3d8', decor2: '#7fa8c0', shortcut: '#e8f2f8' }),
+  city('DUSTARA FLATS', 'Dust wind across the flats', 'dust', SHAPE_A, SHORTCUTS[0], 1.3, 1.12, true,
+    { bg: '#c99a58', bgAlt: '#b58544', road: '#5c4a38', edge: '#f3e2c2', kerbA: '#b5542c', kerbB: '#f5ead2', decor: '#a87c42', decor2: '#8a6534', shortcut: '#d8b57e' }),
+  city('SOLMARA', 'Heat haze on terracotta streets', 'heat', SHAPE_B, SHORTCUTS[1], 1.24, 1.22, false,
+    { bg: '#b56a44', bgAlt: '#9c5836', road: '#4a3b34', edge: '#ffe9c9', kerbA: '#e8c33c', kerbB: '#fff4e0', decor: '#8f4f30', decor2: '#74401f', shortcut: '#c98d5f' }),
+  city('NEON VANTIS', 'Neon night downtown loop', 'neon', SHAPE_C, SHORTCUTS[2], 1.27, 1.16, true,
+    { bg: '#1c1440', bgAlt: '#150f33', road: '#2c2a44', edge: '#67f2ff', kerbA: '#ff3fa4', kerbB: '#f5f1ff', decor: '#33256b', decor2: '#251a52', shortcut: '#4a3791' }),
+  city('GALEPORT', 'Storm gusts off the sea wall', 'storm', SHAPE_A, SHORTCUTS[0], 1.21, 1.24, false,
+    { bg: '#37524c', bgAlt: '#2b423d', road: '#39424a', edge: '#e6f2e2', kerbA: '#b7e04a', kerbB: '#f2f5e8', decor: '#47665e', decor2: '#35524b', shortcut: '#7d948c' }),
+  city('HAILMOOR', 'Hail over steel-blue rooftops', 'hail', SHAPE_B, SHORTCUTS[1], 1.29, 1.13, true,
+    { bg: '#4d6478', bgAlt: '#3e5264', road: '#3c4652', edge: '#f2f7fb', kerbA: '#f0c22e', kerbB: '#ffffff', decor: '#5f7a90', decor2: '#4a6176', shortcut: '#93a9ba' }),
+  city('AUREL CROSSING', 'Golden sunset boulevards', 'sunset', SHAPE_C, SHORTCUTS[2], 1.26, 1.19, false,
+    { bg: '#7a4460', bgAlt: '#653750', road: '#463a44', edge: '#ffe3b3', kerbA: '#f08c3c', kerbB: '#fff0d8', decor: '#8f5a52', decor2: '#71453f', shortcut: '#b57e63' })
 ];
 
 function catmullRom(p0, p1, p2, p3, t) {

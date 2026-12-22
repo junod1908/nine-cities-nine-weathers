@@ -49,11 +49,13 @@ function pill(ctx, x, y, w, h, fill = 'rgba(8,18,28,.72)', stroke = 'rgba(255,25
 }
 
 export const MENU_LAYOUT = {
-  cards: [0, 1, 2].map(i => ({ x: 70 + i * 390, y: 270, w: 360, h: 210 })),
+  cards: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
+    x: 70 + (i % 3) * 390, y: 252 + Math.floor(i / 3) * 104, w: 360, h: 94
+  })),
   buttons: [
-    { id: 'cup', x: 266, y: 505, w: 320, h: 58, label: 'START CUP (3 RACES)' },
-    { id: 'single', x: 610, y: 505, w: 220, h: 58, label: 'SINGLE RACE' },
-    { id: 'demo', x: 854, y: 505, w: 160, h: 58, label: 'DEMO' }
+    { id: 'cup', x: 266, y: 582, w: 340, h: 54, label: 'START CUP (9 CITIES)' },
+    { id: 'single', x: 630, y: 582, w: 220, h: 54, label: 'SINGLE RACE' },
+    { id: 'demo', x: 874, y: 582, w: 140, h: 54, label: 'DEMO' }
   ]
 };
 
@@ -84,7 +86,7 @@ export function drawHud(ctx, state) {
 
   // top-center track + time
   pill(ctx, 460, 18, 360, 40);
-  txt(ctx, trackName, 640, 47, 28, '#fff', 'center');
+  txt(ctx, trackName + ' - ' + (state.trackDef?.weather || '').toUpperCase(), 640, 47, 25, '#fff', 'center');
   txt(ctx, fmtTime(state.raceTime), 640, 84, 26, '#d8f3ff', 'center');
 
   // countdown lights
@@ -230,9 +232,9 @@ export function drawMenu(ctx, state, hover) {
   drawKart(ctx, fakeKart(1188, 138, 0.18, '#43d17a', '#1b6b3a', 0.52, 'tiny'), state.time || 0);
   drawKart(ctx, fakeKart(1214, 204, -0.12, '#ffd166', '#8a6a1a', 0.52, 'tiny'), state.time || 0);
 
-  txt(ctx, 'BIG KART,', 640, 112, 96, '#fff', 'center');
-  txt(ctx, 'TINY SHORTCUT', 640, 200, 96, '#ffd166', 'center');
-  txt(ctx, 'Grow huge to crush rivals. Shrink tiny to slip the shortcut.', 640, 244, 30, '#d8f3ff', 'center');
+  txt(ctx, 'NINE CITIES,', 640, 96, 84, '#fff', 'center');
+  txt(ctx, 'NINE WEATHERS', 640, 176, 84, '#ffd166', 'center');
+  txt(ctx, 'Street circuits in rain, fog, snow, dust, heat and neon night.', 640, 222, 29, '#d8f3ff', 'center');
 
   if (!state._menuTracks) state._menuTracks = [];
   MENU_LAYOUT.cards.forEach((c, i) => {
@@ -259,7 +261,7 @@ export function drawMenu(ctx, state, hover) {
         minX = Math.min(minX, s.x); maxX = Math.max(maxX, s.x);
         minY = Math.min(minY, s.y); maxY = Math.max(maxY, s.y);
       });
-      const ix = c.x + 22, iy = c.y + 14, iw = c.w - 44, ih = 96;
+      const ix = c.x + 196, iy = c.y + 10, iw = 142, ih = 74;
       ctx.save();
       ctx.beginPath();
       samples.forEach((s, j) => {
@@ -277,9 +279,9 @@ export function drawMenu(ctx, state, hover) {
       ctx.restore();
     }
 
-    txt(ctx, def.name || 'TRACK', c.x + 18, c.y + 150, 34, '#fff');
-    txt(ctx, def.subtitle || 'shortcut circuit', c.x + 18, c.y + 176, 22, '#d8f3ff');
-    txt(ctx, '3 LAPS - 8 RACERS - 6 ITEMS', c.x + 18, c.y + 200, 20, '#ffd166');
+    txt(ctx, (i + 1) + ' ' + (def.name || 'TRACK'), c.x + 16, c.y + 38, 25, '#fff');
+    txt(ctx, (def.weather || '').toUpperCase(), c.x + 16, c.y + 66, 21, '#ffd166');
+    txt(ctx, def.subtitle || '', c.x + 16, c.y + 88, 15, '#d8f3ff');
   });
 
   MENU_LAYOUT.buttons.forEach(b => {

@@ -124,7 +124,7 @@ export function startCup(state) {
 }
 
 export function nextRace(state) {
-  if (state.cup.active && state.cup.raceIndex < 2) {
+  if (state.cup.active && state.cup.raceIndex < TRACKS.length - 1) {
     state.cup.raceIndex += 1;
     setupRace(state, state.cup.raceIndex);
   } else {

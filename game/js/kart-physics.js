@@ -1,4 +1,5 @@
 import { SIZE_DEFS, shortcutGateBlock } from './size-shift.js';
+import { applyCityWeather } from './city-weather.js';
 import { nearestOnTrack, surfaceAt, pointAt } from './track-data.js';
 
 export const RACER_DEFS = [
@@ -179,8 +180,13 @@ export function updateKart(state, kart, input, dt) {
   kart.lat = near.lat;
   kart.offroad = surface === 'offroad';
 
-  const offFactor = kart.offroad ? (kart.sizeKind === 'big' ? 0.62 : 0.45) : 1;
-  let maxSpeed = maxBase * offFactor * (kart.isPlayer ? 1 : kart.personality.skill);
+  const weather = applyCityWeather(state, kart, dt);
+  const offFactor = kart.offroad ? (kart.sizeKind === 'big' ? 0.72 : 0.58) : 1;
+  // Rubber-band keeps the city pack together without scripting results.
+  const gap = kart.isPlayer ? 0 : Math.max(-0.04, Math.min(0.05,
+    ((state.player?.totalProgress || 0) - kart.totalProgress) / 9000));
+  let maxSpeed = maxBase * offFactor * weather.speed *
+    (kart.isPlayer ? 1 : kart.personality.skill + gap);
   if (kart.boostTimer > 0) maxSpeed += 150;
   if (kart.springTimer > 0) maxSpeed += 180;
 
@@ -196,7 +202,7 @@ export function updateKart(state, kart, input, dt) {
 
   let fwd = kart.vx * c + kart.vy * s;
   let lat = -kart.vx * s + kart.vy * c;
-  const grip = kart.drifting ? 3.1 : kart.sizeKind === 'tiny' ? 10 : kart.sizeKind === 'big' ? 7 : 9;
+  const grip = (kart.drifting ? 3.1 : kart.sizeKind === 'tiny' ? 10 : kart.sizeKind === 'big' ? 7 : 9) * weather.grip;
   lat *= Math.exp(-grip * dt);
   if (fwd > maxSpeed) fwd = maxSpeed + (fwd - maxSpeed) * Math.exp(-1.8 * dt);
   else if (fwd < -150) fwd = -150 + (fwd + 150) * Math.exp(-2.5 * dt);
