@@ -177,9 +177,10 @@ export function drawHud(ctx, state) {
     ctx.stroke();
   }
 
-  // wrong way
+  // wrong way: own lane below the banner, on a dark pill, never over the kart
   if ((state.raceTime || 0) > 3 && kartSpeed(p) < -40) {
-    txt(ctx, 'WRONG WAY?', 640, 470, 54, '#ff5a4f', 'center');
+    pill(ctx, 640 - 190, 486, 380, 56, 'rgba(60,8,8,.78)', '#ff5a4f');
+    txt(ctx, 'WRONG WAY?', 640, 526, 40, '#ffb3ab', 'center');
   }
 
   // countdown number
@@ -192,10 +193,10 @@ export function drawHud(ctx, state) {
     const t = state.banner.timer;
     const pop = 1 + 0.16 * clamp((t - 1.75) / 0.45, 0, 1);
     ctx.save();
-    ctx.translate(640, 360);
+    ctx.translate(640, 300);
     ctx.scale(pop, pop);
-    txt(ctx, state.banner.text, 0, 0, 84, '#fff', 'center');
-    if (state.banner.sub) txt(ctx, state.banner.sub, 0, 52, 34, '#ffd166', 'center');
+    txt(ctx, state.banner.text, 0, 0, 76, '#fff', 'center');
+    if (state.banner.sub) txt(ctx, state.banner.sub, 0, 48, 32, '#ffd166', 'center');
     ctx.restore();
   }
 }

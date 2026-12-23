@@ -232,7 +232,9 @@ function driveAt(kart, speed) {
 }
 
 function poseCover() {
-  setupRace(state, 5);
+  // Rainy Asian street circuit, whole pack in frame: giant hero crossing the
+  // finish line, seven distinct-colour rivals close behind, two of them tiny.
+  setupRace(state, 0);
   const L = state.track.length;
   state.screen = 'race';
   state.raceTime = 48.2;
@@ -244,8 +246,8 @@ function poseCover() {
   player.boostTimer = 0.6;
   driveAt(player, 390);
 
-  const offsets = [280, 430, 580, 740, 900, 1060, 1220];
-  const lats = [70, -75, 30, -60, 85, -20, 0];
+  const offsets = [95, 150, 205, 265, 330, 400, 475];
+  const lats = [72, -78, 28, -52, 84, -18, 40];
   state.karts.slice(1).forEach((kart, i) => {
     placeKart(kart, 170 - offsets[i], lats[i], L + 170 - offsets[i], 2);
     if (i === 0 || i === 2) {
@@ -262,9 +264,16 @@ function poseCover() {
     box.active = frac >= 0.06 && frac <= 0.14;
   }
   computePositions(state);
-  state.camera.x = player.x + Math.cos(player.angle) * 70;
-  state.camera.y = player.y + Math.sin(player.angle) * 70;
-  state.camera.zoom = 1.02;
+  state.camera.x = player.x + Math.cos(player.angle) * 30;
+  state.camera.y = player.y + Math.sin(player.angle) * 30;
+  state.camera.zoom = 0.9;
+}
+
+function poseMenu() {
+  // The nine-city proof: 3x3 street-circuit cards, each with its weather.
+  setupRace(state, 0);
+  state.screen = 'menu';
+  state.trackIndex = 0;
 }
 
 function poseGrid() {
@@ -278,7 +287,7 @@ function poseGrid() {
 }
 
 function poseTiny() {
-  setupRace(state, 2);
+  setupRace(state, 3);
   const L = state.track.length;
   const sc = state.track.shortcut;
   state.screen = 'race';
@@ -346,6 +355,7 @@ function poseFinish() {
 
 function applyShotPose(mode) {
   if (mode === 'cover') poseCover();
+  else if (mode === 'menu') poseMenu();
   else if (mode === 'grid') poseGrid();
   else if (mode === 'tiny') poseTiny();
   else if (mode === 'finish') poseFinish();

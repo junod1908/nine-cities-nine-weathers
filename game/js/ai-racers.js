@@ -21,18 +21,32 @@ export function aiInput(state, kart, dt) {
   const p = kart.personality;
   const speed = Math.hypot(kart.vx, kart.vy);
 
-  // Rubber band via skill only (no teleport). Physics may not read kart.rubber,
-  // so we dynamically adjust personality.skill toward base * rubber.
-  if (kart.baseSkill === undefined) kart.baseSkill = p.skill;
-  let rubber = 1;
+  // Rubber band via skill only (no teleport, no scripted result): a smooth
+  // pack term toward the median AI progress (max 8%) plus a smaller player
+  // term (max 4%), hard-capped at +-12% total and eased over ~0.5s so speed
+  // never pops. Base skill spread is halved so personalities differ by
+  // aggression and line, not by raw pace. The field stays one comeback pack.
+  if (kart.baseSkill === undefined) kart.baseSkill = 1 + (p.skill - 1) * 0.5;
   const player = state.player;
-  if (player && kart !== player) {
-    const diff = kart.totalProgress - player.totalProgress;
-    if (diff < -2600) rubber = 1.06;
-    else if (diff > 2600) rubber = 0.94;
+  let target = 0;
+  if (player && kart !== player && !kart.finished) {
+    const lapLen = Math.max(1, state.track.length);
+    const pack = state.karts
+      .filter((k) => k !== player && !k.finished)
+      .map((k) => k.totalProgress)
+      .sort((a, b) => a - b);
+    const median = pack.length
+      ? pack[Math.floor(pack.length / 2)]
+      : player.totalProgress;
+    const packTerm = -0.08 * Math.tanh((kart.totalProgress - median) / (0.04 * lapLen));
+    const playerTerm = -0.04 * Math.tanh((kart.totalProgress - player.totalProgress) / (0.06 * lapLen));
+    target = Math.max(-0.12, Math.min(0.12, packTerm + playerTerm));
   }
-  kart.rubber = rubber;
-  p.skill = kart.baseSkill * rubber;
+  const prev = kart.rubberAdj || 0;
+  const eased = prev + (target - prev) * (1 - Math.exp(-dt / 0.5));
+  kart.rubberAdj = Math.max(prev - 0.05 * dt, Math.min(prev + 0.05 * dt, eased));
+  kart.rubber = 1 + kart.rubberAdj;
+  p.skill = kart.baseSkill * kart.rubber;
 
   // Stuck recovery
   if (state.screen === 'race') {

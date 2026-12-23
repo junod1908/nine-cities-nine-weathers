@@ -1,6 +1,1 @@
-[
-  { "name": "1-cover-neon-city.jpg", "query": "?shot=cover" },
-  { "name": "2-grid-rain-city.jpg", "query": "?shot=grid" },
-  { "name": "3-tiny-snow-shortcut.jpg", "query": "?shot=tiny" },
-  { "name": "4-finish-sunset-city.jpg", "query": "?shot=finish" }
-]
+[{"name":"1-cover-rain-city.jpg","query":"?shot=cover"},{"name":"2-menu-nine-cities.jpg","query":"?shot=menu"},{"name":"3-tiny-dust-shortcut.jpg","query":"?shot=tiny"},{"name":"4-finish-sunset-city.jpg","query":"?shot=finish"}]

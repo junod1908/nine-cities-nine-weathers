@@ -182,11 +182,10 @@ export function updateKart(state, kart, input, dt) {
 
   const weather = applyCityWeather(state, kart, dt);
   const offFactor = kart.offroad ? (kart.sizeKind === 'big' ? 0.72 : 0.58) : 1;
-  // Rubber-band keeps the city pack together without scripting results.
-  const gap = kart.isPlayer ? 0 : Math.max(-0.04, Math.min(0.05,
-    ((state.player?.totalProgress || 0) - kart.totalProgress) / 9000));
+  // Rubber-band lives in ai-racers.js (pack median + player term, capped
+  // +-10% through personality.skill); physics adds no second correction.
   let maxSpeed = maxBase * offFactor * weather.speed *
-    (kart.isPlayer ? 1 : kart.personality.skill + gap);
+    (kart.isPlayer ? 1 : kart.personality.skill);
   if (kart.boostTimer > 0) maxSpeed += 150;
   if (kart.springTimer > 0) maxSpeed += 180;
 
